@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>소울마스터 현서님의 해결책</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #1a1a2e;
+            color: white;
+            font-family: 'Apple SD Gothic Neo', sans-serif;
+        }
+
+        .container { text-align: center; }
+
+        /* 수정 구슬 디자인 */
+        .crystal-ball {
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle at 30% 30%, #89d4ff, #480ca8, #160036);
+            border-radius: 50%;
+            margin: 20px auto;
+            box-shadow: 0 0 50px rgba(138, 43, 226, 0.5);
+            position: relative;
+            transition: all 0.5s ease;
+        }
+
+        /* 반짝이는 애니메이션 효과 */
+        .glow {
+            animation: pulse 1.5s infinite;
+            box-shadow: 0 0 80px rgba(138, 43, 226, 0.8), inset 0 0 20px white;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+
+        input {
+            padding: 12px;
+            width: 300px;
+            border-radius: 20px;
+            border: none;
+            margin-bottom: 10px;
+            outline: none;
+        }
+
+        button {
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: none;
+            background-color: #7209b7;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover { background-color: #b5179e; }
+
+        #message {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            min-height: 1.5em;
+            color: #ff9e00;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🔮 고민 해결소</h1>
+    <div id="ball" class="crystal-ball"></div>
+    
+    <input type="text" id="userInput" placeholder="경건한 마음으로 고민을 입력해 보세요...">
+    <br>
+    <button onclick="getSolution()">해결책 듣기</button>
+
+    <div id="message"></div>
+</div>
+
+<script>
+    // 랜덤으로 나올 해결책 문구들
+    const solutions = [
+        "일단 치킨을 시켜라",
+        "나도 잘 몰?루",
+        "주변 친구한테 잘해줘라",
+        "그런 고민으로 시간 낭비하지마라",
+        "인생은 원래 그런것이다",
+        "에라 모르겠다 하고 진행하라",
+        "Love yoreself",
+        "생각지도 못한 일이 일어날 것이다.",
+        "니 통장 잔고나 걱정하라",
+        "잘하고 있다",
+        "고민은 시간만 늦춘다",
+        "너 자신을 알라",
+        "인생은 선택의 연속이다.",
+        "변화는 작은 행동에서 시작된다.",
+        "실패는 성공의 어머니다",
+        "일단 해봐라",
+        "너의 삶을 살아라",
+        "자만하지 않는 태도를 가질것",
+        "물들어올 때 노를 저어라",
+        "지금 아니면 안된다",
+        "지금은 때가 아니다",
+        "다 때가 있는 법이다",
+        "물들어올 때 노를 저어라",
+        "지금 아니면 안된다",
+        "운명을 받아들여라",
+        "새로운 길을 개척하라",
+        "조급해하지 말아라",
+        "기회는 한번 뿐. 지금부터 준비하라"
+
+    ];
+
+    function getSolution() {
+        const input = document.getElementById('userInput');
+        const ball = document.getElementById('ball');
+        const msgDiv = document.getElementById('message');
+
+        if (!input.value.trim()) {
+            alert("먼저 고민을 입력해 주세요!");
+            return;
+        }
+
+        // 1. 초기화 및 반짝임 시작
+        msgDiv.innerText = "현명한 답변을 고민하는 중...";
+        ball.classList.add('glow');
+
+        // 2. 2초 뒤에 결과 보여주기
+        setTimeout(() => {
+            const randomIndex = Math.floor(Math.random() * solutions.length);
+            msgDiv.innerText = `✨ ${solutions[randomIndex]}`;
+            ball.classList.remove('glow');
+            input.value = ""; // 입력창 비우기
+        }, 2000);
+    }
+</script>
+
+</body>
+</html>
